@@ -1,6 +1,8 @@
 
 # Importa a classe date para trabalhar com datas e validar os prazos das tarefas
+import os
 from datetime import date
+from dotenv import load_dotenv
 
 # Importa os recursos necessários do Flask para desenvolver a aplicação web
 from flask import Flask, render_template, request, session, redirect, flash
@@ -15,16 +17,19 @@ from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir
 CATEGORIAS = ("Escola", "Trabalho", "Projetos", "Pessoal")
 
 # Cria a aplicação Flask
-app = Flask(__name__)
+load_dotenv()
 
-# Define a chave secreta utilizada pelo Flask para proteger sessões e mensagens flash
-app.secret_key = "richard"
+app = Flask(__name__, static_folder="public", static_url_path="")
 
+app.secret_key = os.environ["SECRET_KEY"]
+ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
+ADMIN_SENHA = os.environ["ADMIN_SENHA"]
 
-# Dados de acesso do administrador
-# São utilizados para verificar as credenciais durante o login
-ADMIN_EMAIL = "richEma@gmail.com"
-ADMIN_SENHA = "123456"
+app.config.update(
+ SESSION_COOKIE_HTTPONLY=True,
+ SESSION_COOKIE_SAMESITE="Lax",
+ SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+ )
 
 
 # --------------------------------------------------

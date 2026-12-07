@@ -75,7 +75,13 @@
 
                 </div>
             </li>
-            {#lista vazia aqui #}
+        {% else %}
+            <li class="bg-white rounded-xl shadow p-4 flex flex-col gap-3
+                    sm:flex-row sm:items-center sm:justify-between">
+                <div class="space-y-2 sm:flex-1">
+                    <p>Não há tarefas para hoje</p>
+                </div>
+            </li>
         {% endfor %}
     </ul>   
     {# contador aqui #}
